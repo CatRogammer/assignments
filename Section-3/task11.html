@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parallax</title>
+<style>
+body, html {
+  margin: 0;
+  padding: 0;
+}
+
+.header {
+  height: 300px;
+  background-image: url('https://www.w3schools.com/css/img_lights.jpg');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed; /* this makes the parallax effect */
+}
+
+.section {
+  height: 400px;
+  padding: 20px;
+  font-size: 20px;
+}
+</style>
+</head>
+<body>
+  <div class="header"></div>
+  <div class="section">
+    <h2>Content over parallax</h2>
+    <p>Scroll to see the parallax background effect in action.</p>
+  </div>
+  <div class="header"></div>
+  <div class="section">
+    <p>Another content section to make scrolling more obvious.</p>
+  </div>
+</body>
+</html>

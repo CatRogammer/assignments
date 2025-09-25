@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One-Page Sections</title>
+<style>
+body{display:flex;margin:0;font-family:Arial}
+aside{position:sticky;top:0;width:200px;background:#f4f4f4;height:100vh;padding:10px}
+main{flex:1;padding:20px}
+section{height:100vh;padding:20px;border-bottom:1px solid #ddd}
+@media(max-width:800px){body{flex-direction:column}aside{position:relative;width:100%;height:auto}}
+</style>
+</head>
+<body>
+<aside>
+<nav><a href="#s1">Section 1</a><br><a href="#s2">Section 2</a><br><a href="#s3">Section 3</a></nav>
+</aside>
+<main>
+<section id="s1"><h2>Section 1</h2></section>
+<section id="s2"><h2>Section 2</h2></section>
+<section id="s3"><h2>Section 3</h2></section>
+</main>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infinite Scroll</title>
+<style>article{padding:10px;border-bottom:1px solid #ddd}</style>
+</head>
+<body>
+<div id="list"></div>
+<script>
+let i=0; function addItems(n=10){const list=document.getElementById('list'); for(let j=0;j<n;j++){ const a=document.createElement('article'); a.textContent='Item '+(++i); list.appendChild(a);} }
+addItems(); window.addEventListener('scroll', ()=>{ if(window.innerHeight + window.scrollY >= document.body.offsetHeight - 50){ addItems(); }});
+</script>
+</body>
+</html>

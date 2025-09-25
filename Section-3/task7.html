@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive SVG</title>
+<style>svg{max-width:300px;border:1px solid #ddd}</style>
+</head>
+<body>
+<svg id="mysvg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<circle id="c1" cx="30" cy="50" r="20" fill="#3498db"/>
+<rect id="r1" x="55" y="30" width="30" height="40" fill="#e74c3c"/>
+</svg>
+<script>
+const c = document.getElementById('c1');
+const r = document.getElementById('r1');
+c.addEventListener('mouseover', ()=> c.setAttribute('fill','#2ecc71'));
+c.addEventListener('mouseout', ()=> c.setAttribute('fill','#3498db'));
+r.addEventListener('click', ()=> alert('Rectangle clicked'));
+</script>
+</body>
+</html>

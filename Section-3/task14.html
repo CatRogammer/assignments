@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dark Mode</title>
+<style>
+:root{--bg:#fff;--text:#000}
+body{background:var(--bg);color:var(--text);font-family:Arial;padding:20px}
+.dark{--bg:#111;--text:#eee}
+</style>
+</head>
+<body>
+<button id="toggle">Toggle Dark Mode</button>
+<p>Some content to test theme.</p>
+<script>
+document.getElementById('toggle').addEventListener('click', ()=> document.body.classList.toggle('dark'));
+</script>
+</body>
+</html>

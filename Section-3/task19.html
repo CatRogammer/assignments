@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Localization</title>
+</head>
+<body>
+<select id="lang"><option value="en">English</option><option value="es">Español</option></select>
+<h1 data-en="Hello" data-es="Hola">Hello</h1>
+<p data-en="Welcome" data-es="Bienvenido">Welcome</p>
+<script>
+document.getElementById('lang').addEventListener('change', e=>{
+const lang=e.target.value; document.documentElement.lang=lang;
+document.querySelectorAll('[data-en]').forEach(el=> el.textContent = el.getAttribute('data-'+lang));
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complex Form</title>
+<style>.err{color:red;font-size:0.9em}</style>
+</head>
+<body>
+<form id="cform">
+<label>Date: <input type="date" id="d" required></label><span id="derr" class="err"></span><br><br>
+<label>Range: <input type="range" id="r" min="0" max="100"></label><span id="rval">50</span><br><br>
+<label>Color: <input type="color" id="c"></label><br><br>
+<button type="submit">Submit</button>
+</form>
+<script>
+document.getElementById('r').addEventListener('input', e=>document.getElementById('rval').textContent=e.target.value);
+document.getElementById('cform').addEventListener('submit', e=>{ e.preventDefault(); const d=document.getElementById('d'); if(!d.value){ document.getElementById('derr').textContent=' Please select a date.'; } else { alert('Form submitted'); }});
+</script>
+</body>
+</html>

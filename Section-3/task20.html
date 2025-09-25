@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drag and Drop</title>
+<style>
+#boxes{display:flex;gap:10px}
+.box{width:120px;height:80px;border:2px dashed #ccc;display:flex;align-items:center;justify-content:center}
+.draggable{padding:6px;background:#eee;cursor:grab}
+</style>
+</head>
+<body>
+<div id="boxes">
+<div class="box" id="b1" aria-dropeffect="move"> <div id="d1" class="draggable" draggable="true" tabindex="0">Drag me</div></div>
+<div class="box" id="b2" aria-dropeffect="move"></div>
+</div>
+<script>
+const d=document.getElementById('d1'); d.addEventListener('dragstart',e=> e.dataTransfer.setData('text/plain', e.target.id));
+const b2=document.getElementById('b2'); b2.addEventListener('dragover',e=>e.preventDefault());
+b2.addEventListener('drop', e=>{ e.preventDefault(); const id=e.dataTransfer.getData('text'); const el=document.getElementById(id); b2.appendChild(el); });
+// keyboard accessibility
+d.addEventListener('keydown', e=>{ if(e.key==='Enter'){ b2.appendChild(d); }});
+</script>
+</body>
+</html>
